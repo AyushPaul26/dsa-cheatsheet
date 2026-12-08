@@ -19,7 +19,7 @@ Two classic competitive programming & ICPC capstones: **Dinic's Algorithm** for 
 
 ## Templates
 
-- **Python:** [`template.py`](./template.py) (`Dinic` + iterative-SCC `TwoSAT`)
+- **Python:** [`template.py`](./template.py) (`Dinic` with iterative blocking-flow DFS + iterative-SCC `TwoSAT`)
 - **C++20:** [`template.cpp`](./template.cpp) (`Dinic` + `TwoSAT`)
 - **Java:** Tracked as a `good first issue` — contributions welcome!
 

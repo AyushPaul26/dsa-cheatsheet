@@ -42,6 +42,28 @@ def test_dinic_bipartite_matching() -> None:
     assert mf.max_flow(0, 7) == 3
 
 
+def test_dinic_long_augmenting_path() -> None:
+    n = 10_000
+    mf = mod.Dinic(n)
+    for u in range(n - 1):
+        mf.add_edge(u, u + 1, 5)
+    assert mf.max_flow(0, n - 1) == 5
+    assert mf.min_cut_reachable(0) == [True] + [False] * (n - 1)
+
+
+def test_dinic_backtracking_restores_the_path_bottleneck() -> None:
+    mf = mod.Dinic(6)
+    mf.add_edge(0, 1, 8)
+    mf.add_edge(1, 2, 1)  # Explore this dead end before the two usable branches.
+    mf.add_edge(1, 3, 5)
+    mf.add_edge(3, 5, 5)
+    mf.add_edge(1, 4, 3)
+    mf.add_edge(4, 5, 3)
+    assert mf.max_flow(0, 5) == 8
+    assert mf.min_cut_reachable(0) == [True, False, False, False, False, False]
+    assert mf.max_flow(0, 5) == 0
+
+
 def test_two_sat_satisfiable_and_unsatisfiable() -> None:
     rng = random.Random(271)
     n = 20

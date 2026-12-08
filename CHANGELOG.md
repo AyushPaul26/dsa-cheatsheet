@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Automated Verification (`tests/`, `scripts/`):** Multi-language template verification (`verify_templates.py`), Markdown link checker (`check_links.py`), and randomized differential `pytest` suite.
 
 ### Fixed
+- Python Dinic uses an explicit DFS stack for long augmenting paths instead of hitting the recursion limit.
 - Resolved all C++20 (Clang & strict Ubuntu GCC) and Java 21 compilation failures across existing templates, and added missing `algorithms/sliding-window/Template.java`.
 - Optimized `DisjointSet::getSize()` in C++ from $O(n)$ to $O(\alpha(n))$ using union-by-size.
 - Fixed `ZeroDivisionError` in `utils/array_utils.py` on empty arrays.
